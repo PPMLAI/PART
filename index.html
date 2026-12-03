@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aplikasi Pengajuan Sparepart - PPM LAI</title>
+<style>
+:root{--navy:#102a43;--blue:#1769aa;--cyan:#20b8c9;--bg:#eef3f8;--ink:#1f2937;--muted:#64748b;--line:#dbe4ee;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#102a43,#1769aa 68%,#20a7bd);color:white;padding:26px clamp(16px,4vw,48px);box-shadow:0 5px 18px #102a4330}
+.head{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand small{letter-spacing:2px;font-weight:700;opacity:.8}.brand h1{font-size:clamp(22px,3vw,32px);margin:7px 0}.brand p{margin:0;opacity:.86}
+.clock{text-align:right;background:#ffffff18;border:1px solid #ffffff40;padding:12px 16px;border-radius:14px;min-width:210px}
+.clock strong{display:block;font-size:20px}.clock span{font-size:12px;opacity:.85}
+main{max-width:1200px;margin:24px auto;padding:0 16px 40px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:0 3px 12px #17324d08}.stat b{display:block;font-size:26px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 5px 18px #17324d09}
+.panel h2{margin:0 0 5px;color:var(--navy);font-size:20px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}
+label{font-size:13px;font-weight:700;color:#334155}input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:11px 12px;font:inherit;font-size:14px;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769aa18}input[readonly]{background:#f1f5f9;color:#475569}
+textarea{min-height:84px;resize:vertical}.priority-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0 17px}
+.priority{border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;gap:10px;align-items:flex-start;background:#fff;cursor:pointer;transition:.15s}
+.priority:hover{transform:translateY(-1px);box-shadow:0 5px 14px #102a4310}.priority.active{outline:2px solid var(--blue);background:#f5faff}
+.priority input{width:auto;margin-top:4px;accent-color:var(--blue)}.priority h3{font-size:14px;margin:0 0 4px}.priority p{font-size:12px;color:var(--muted);margin:0;line-height:1.45}
+.pill{display:inline-block;font-size:10px;font-weight:800;padding:4px 7px;border-radius:30px;margin-bottom:7px}
+.p1{background:#fee2e2;color:#b91c1c}.p2{background:#ffedd5;color:#c2410c}.p3{background:#fef9c3;color:#854d0e}.p4{background:#dcfce7;color:#166534}
+.target{border-radius:12px;padding:13px 15px;background:#f1f7fc;border:1px solid #d5e7f5;margin:12px 0 16px;font-size:13px}.target b{color:var(--navy)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.btn{border:0;border-radius:10px;padding:11px 17px;font-weight:700;cursor:pointer;font-size:13px}.primary{background:linear-gradient(100deg,#1769aa,#20a7bd);color:white}.secondary{background:#e8eef5;color:#334155}.danger{background:#fee2e2;color:#b91c1c}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:850px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid #e8edf3;font-size:12px;vertical-align:top}th{background:#f5f8fb;color:#475569;font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+.empty{text-align:center;color:var(--muted);padding:28px}.tag{font-weight:800;font-size:10px;padding:5px 8px;border-radius:20px;white-space:nowrap}.foot{text-align:center;color:#8290a0;font-size:11px;padding:10px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.grid,.priority-list{grid-template-columns:1fr}.clock{text-align:left}.panel{padding:16px}}
+</style>
+
+<style>
+/* Modernisasi antarmuka PPM LAI */
+:root{
+ --navy:#102a43;--blue:#1769aa;--cyan:#20b8c9;--bg:#edf3f9;
+ --ink:#172b4d;--muted:#64748b;--line:#dbe5ef;--white:#fff;
+ --red:#dc2626;--red-dark:#991b1b;--green:#15803d;
+}
+body{font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(circle at 10% 0%,#e0f2fe 0,transparent 28%),linear-gradient(135deg,#f4f7fb,#eaf1f8);color:var(--ink)}
+header{background:linear-gradient(120deg,#0b2036 0%,#155b96 58%,#16a6b5 100%);position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff22;border-radius:50%;right:-90px;top:-210px;box-shadow:0 0 0 35px #ffffff0b,0 0 0 70px #ffffff08;pointer-events:none}
+.brand small{display:inline-flex;align-items:center;gap:8px;background:#ffffff18;border:1px solid #ffffff30;border-radius:30px;padding:6px 11px;letter-spacing:1.5px}
+.brand small:before{content:"";width:8px;height:8px;border-radius:50%;background:#5eead4;box-shadow:0 0 0 4px #5eead422}
+.brand h1{letter-spacing:-.7px;font-weight:800}
+.clock{position:relative;z-index:1;backdrop-filter:blur(10px);box-shadow:0 8px 24px #061a3025}
+.clock strong{font-variant-numeric:tabular-nums;letter-spacing:1px}
+main{max-width:1280px}
+.stats{gap:15px}
+.stat{position:relative;overflow:hidden;border:1px solid #dce6f0;border-radius:18px;padding:18px 18px 17px 68px;box-shadow:0 8px 24px #102a4309;transition:transform .2s,box-shadow .2s}
+.stat:hover{transform:translateY(-3px);box-shadow:0 12px 28px #102a4315}
+.stat:before{position:absolute;left:17px;top:19px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:#eaf3fb}
+.stat:nth-child(1):before{content:"▤";color:#1769aa}
+.stat:nth-child(2):before{content:"▲";color:#dc2626;background:#fee2e2}
+.stat:nth-child(3):before{content:"◷";color:#ea580c;background:#ffedd5}
+.stat:nth-child(4):before{content:"✓";color:#15803d;background:#dcfce7}
+.stat b{font-size:29px;letter-spacing:-.7px}
+.stat span{font-weight:650}
+.panel{border:1px solid #dce6f0;border-radius:20px;box-shadow:0 10px 30px #102a430b;padding:24px}
+.panel h2{display:flex;align-items:center;gap:10px;letter-spacing:-.3px}
+.panel h2:before{content:"";width:5px;height:22px;border-radius:8px;background:linear-gradient(#1769aa,#20b8c9)}
+.sub{line-height:1.55}
+input,select,textarea{border-color:#cbd8e5;border-radius:11px;transition:border-color .18s,box-shadow .18s}
+input:focus,select:focus,textarea:focus{border-color:#1684c7;box-shadow:0 0 0 4px #1684c71a}
+.priority{border-radius:14px;padding:15px}
+.priority.active{outline:2px solid #1769aa;box-shadow:0 6px 18px #1769aa16}
+.pill{letter-spacing:.35px}
+.btn{border-radius:11px;transition:transform .15s,filter .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.03);box-shadow:0 6px 14px #102a4318}
+.btn:disabled{opacity:.65;cursor:wait;transform:none}
+.primary{background:linear-gradient(110deg,#1769aa,#18a8bd);box-shadow:0 5px 13px #1769aa30}
+.secondary{border:1px solid #d8e2ec}
+.danger{border:1px solid #fecaca}
+table{border-collapse:separate;border-spacing:0}
+th{background:#eff5fa;color:#40536a}
+tbody tr:hover td{background:#f8fbfe}
+td:first-child,th:first-child{padding-left:14px}
+.tag{display:inline-flex;align-items:center;gap:5px}
+.foot{padding-top:18px}
+#dbStatus{border:1px solid #dbeafe}
+.critical-signal{display:none;align-items:center;gap:13px;margin:0 0 18px;padding:14px 17px;border:1px solid #fecaca;border-left:5px solid #dc2626;border-radius:15px;background:linear-gradient(100deg,#fff1f2,#fff);color:#991b1b;box-shadow:0 8px 22px #dc262615}
+.critical-signal.show{display:flex}
+.critical-triangle{width:36px;height:34px;flex:0 0 36px;position:relative;display:grid;place-items:center;color:#fff;font-size:18px;font-weight:900;filter:drop-shadow(0 3px 4px #991b1b35);animation:signalPulse 1.15s infinite}
+.critical-triangle svg{position:absolute;inset:0;width:100%;height:100%}
+.critical-triangle span{position:relative;z-index:1;margin-top:5px}
+.critical-copy{flex:1;min-width:0}
+.critical-copy strong{display:block;font-size:14px;letter-spacing:.25px}
+.critical-copy small{display:block;color:#7f1d1d;margin-top:3px;line-height:1.4}
+.critical-count{background:#dc2626;color:white;border-radius:30px;padding:5px 10px;font-size:12px;font-weight:850;white-space:nowrap}
+.row-critical td{background:#fff7f7}
+.row-critical td:first-child{border-left:3px solid #dc2626}
+.row-signal{display:inline-flex;vertical-align:middle;margin-right:6px}
+.row-signal svg{width:16px;height:15px;filter:drop-shadow(0 1px 2px #dc262655)}
+@keyframes signalPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.12);opacity:.78}}
+@media(max-width:760px){
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .panel{padding:17px}
+ .critical-signal{align-items:flex-start}
+ .critical-count{align-self:center}
+}
+@media(max-width:430px){.critical-copy strong{font-size:12px}.critical-copy small{font-size:11px}.stat{padding-left:58px}.stat:before{left:12px}}
+</style>
+
+</head>
+<body>
+<header><div class="head"><div class="brand"><small>PPM • PERCETAKAN LAI</small><h1>Pengajuan Kebutuhan Sparepart</h1><p>Sistem pencatatan dan prioritas pengadaan suku cadang</p></div><div class="clock"><strong id="jam">--:--:-- WIB</strong><span id="hariTanggal">Memuat tanggal...</span></div></div></header>
+<main>
+<section id="criticalSignal" class="critical-signal" role="alert" aria-live="polite">
+  <div class="critical-triangle" aria-hidden="true">
+    <svg viewBox="0 0 40 36"><path d="M20 2.8 37.1 32.2H2.9Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    <span>!</span>
+  </div>
+  <div class="critical-copy"><strong>PERINGATAN PENGAJUAN KRITIS</strong><small id="criticalMessage">Terdapat pengajuan Skala 1 yang membutuhkan penanganan segera.</small></div>
+  <span class="critical-count" id="criticalCount">0 KRITIS</span>
+</section>
+<section class="stats">
+<div class="stat"><b id="total">0</b><span>Total pengajuan</span></div><div class="stat"><b id="kritis">0</b><span>Skala 1 • Kritis</span></div><div class="stat"><b id="urgent">0</b><span>Skala 2 • Mendesak</span></div><div class="stat"><b id="lainnya">0</b><span>Skala 3 & 4</span></div>
+</section>
+<section class="panel">
+<h2>Form Pengajuan Sparepart</h2><p class="sub">Tanggal pengajuan terisi otomatis mengikuti tanggal Indonesia. Lengkapi data barang dan tentukan tingkat prioritas.</p>
+<form id="form">
+<div class="grid">
+<div class="field"><label for="tanggal">Tanggal Pengajuan</label><input id="tanggal" name="tanggal" readonly></div>
+<div class="field"><label for="waktu">Waktu Pengajuan</label><input id="waktu" name="waktu" readonly></div>
+<div class="field"><label for="pemohon">Nama Pemohon / Teknisi *</label><input id="pemohon" required placeholder="Nama lengkap pemohon"></div>
+<div class="field"><label for="bagian">Bagian / Departemen</label><input id="bagian" placeholder="Contoh: PPM / Produksi"></div>
+<div class="field"><label for="mesin">Nama Mesin / Kendaraan *</label><input id="mesin" required placeholder="Nama mesin atau kendaraan"></div>
+<div class="field"><label for="barang">Nama Sparepart *</label><input id="barang" required placeholder="Nama suku cadang"></div>
+<div class="field"><label for="kode">Kode / Tipe Sparepart</label><input id="kode" placeholder="Kode barang atau tipe"></div>
+<div class="field"><label for="jumlah">Jumlah *</label><input id="jumlah" type="number" min="1" step="1" required placeholder="Jumlah kebutuhan"></div>
+<div class="field"><label for="satuan">Satuan</label><select id="satuan"><option>PCS</option><option>SET</option><option>UNIT</option><option>ROLL</option><option>LITER</option><option>KG</option><option>PAK</option></select></div>
+<div class="field"><label for="stok">Kondisi Stok Gudang</label><select id="stok"><option>Habis / Tidak tersedia</option><option>Stok menipis</option><option>Stok tersedia</option><option>Belum diperiksa</option></select></div>
+<div class="field full"><label>Tingkat Prioritas Pengajuan *</label>
+<div class="priority-list">
+<label class="priority active" data-level="1"><input type="radio" name="prioritas" value="1" checked><span><span class="pill p1">SKALA 1 • KRITIS</span><h3>Kritis / Darurat (Emergency)</h3><p>Mesin atau kendaraan breakdown; operasional berhenti. Target: segera diproses pada hari yang sama.</p></span></label>
+<label class="priority" data-level="2"><input type="radio" name="prioritas" value="2"><span><span class="pill p2">SKALA 2 • URGENT</span><h3>Sangat Penting / Mendesak</h3><p>Komponen aus berat atau safety stock habis. Target: 1–3 hari kerja.</p></span></label>
+<label class="priority" data-level="3"><input type="radio" name="prioritas" value="3"><span><span class="pill p3">SKALA 3 • TERJADWAL</span><h3>Penting / Terjadwal</h3><p>Kebutuhan preventive maintenance. Target: pengadaan reguler, idealnya 1–2 minggu sebelum pekerjaan.</p></span></label>
+<label class="priority" data-level="4"><input type="radio" name="prioritas" value="4"><span><span class="pill p4">SKALA 4 • NORMAL</span><h3>Normal / Penunjang</h3><p>Perbaikan minor atau stok cadangan. Target: mengikuti antrean pembelian standar.</p></span></label>
+</div>
+<div class="target" id="target"><b>Target penanganan:</b> Segera diproses pada hari yang sama melalui jalur khusus.</div>
+</div>
+<div class="field"><label for="tanggalButuh">Tanggal Dibutuhkan / Jadwal Pekerjaan</label><input id="tanggalButuh" type="date"></div>
+<div class="field"><label for="statusMesin">Kondisi Operasional Mesin</label><select id="statusMesin"><option>Berhenti / Breakdown</option><option>Masih beroperasi, perlu perhatian</option><option>Terjadwal maintenance</option><option>Operasional normal</option></select></div>
+<div class="field full"><label for="alasan">Alasan / Dampak Jika Sparepart Terlambat *</label><textarea id="alasan" required placeholder="Jelaskan kerusakan, kondisi komponen, dampak terhadap produksi, atau alasan pengadaan..."></textarea></div>
+<div class="field full"><label for="catatan">Catatan Tambahan</label><textarea id="catatan" placeholder="Spesifikasi, merek, ukuran, atau informasi tambahan (opsional)"></textarea></div>
+</div>
+<div class="actions"><button class="btn primary" type="submit">＋ Simpan Pengajuan</button><button class="btn secondary" type="reset" id="reset">Bersihkan Form</button></div>
+</form>
+</section>
+<section class="panel"><h2>Riwayat Pengajuan</h2><p class="sub">Data tersimpan pada database Google Spreadsheet terpusat dan dapat diakses bersama oleh teknisi PPM LAI.</p>
+<div class="actions" style="margin:0 0 14px"><button class="btn secondary" id="csv">⇩ Ekspor CSV</button><button class="btn danger" id="hapus">Hapus Semua Data</button></div>
+<div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Pemohon</th><th>Mesin</th><th>Sparepart</th><th>Jumlah</th><th>Prioritas</th><th>Target</th><th>Alasan</th></tr></thead><tbody id="daftar"><tr><td colspan="8" class="empty">Belum ada pengajuan tersimpan.</td></tr></tbody></table></div>
+</section>
+<div class="foot">© 2026 GusPur PPM-LAI • Aplikasi Pengajuan Sparepart</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const targets={1:"Segera diproses pada hari yang sama melalui jalur khusus.",2:"Diproses dalam 1–3 hari kerja.",3:"Siklus pengadaan reguler; idealnya 1–2 minggu sebelum jadwal pekerjaan.",4:"Mengikuti antrean pembelian standar atau digabung dengan pesanan lain."};
+const names={1:"Skala 1 - Kritis / Darurat",2:"Skala 2 - Sangat Penting / Mendesak",3:"Skala 3 - Penting / Terjadwal",4:"Skala 4 - Normal / Penunjang"};
+const colors={1:"p1",2:"p2",3:"p3",4:"p4"};
+function updateClock(){
+ const now = new Date();
+ const dateOptions = {weekday:"long",day:"2-digit",month:"long",year:"numeric",timeZone:"Asia/Jakarta"};
+ const timeOptions = {hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23",timeZone:"Asia/Jakarta"};
+ const dateText = new Intl.DateTimeFormat("id-ID",dateOptions).format(now);
+ const timeText = new Intl.DateTimeFormat("id-ID",timeOptions).format(now);
+ $("tanggal").value = new Intl.DateTimeFormat("id-ID",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"Asia/Jakarta"}).format(now).replaceAll("/","-");
+ $("waktu").value = timeText + " WIB";
+ $("jam").textContent = timeText + " WIB";
+ $("hariTanggal").textContent = dateText;
+}
+updateClock();setInterval(updateClock,1000);
+document.querySelectorAll('input[name="prioritas"]').forEach(r=>r.addEventListener('change',()=>{document.querySelectorAll('.priority').forEach(c=>c.classList.toggle('active',c.dataset.level===r.value));$('target').innerHTML='<b>Target penanganan:</b> '+targets[r.value]}));
+// Koneksi database Google Apps Script PPM LAI
+const API_URL = "https://script.google.com/macros/s/AKfycbxPLy6r40Q46QTgN6U8uq-m4LqsKuO4-3zXJcsH_a9G7A_kkBk1NPtXsf8759qqTQJQ/exec";
+let records = [];
+let loading = false;
+
+async function loadRecords() {
+  try {
+    setConnection("Menghubungkan database...", "pending");
+    const response = await fetch(API_URL + "?action=list&t=" + Date.now(), {
+      method: "GET",
+      redirect: "follow",
+      cache: "no-store"
+    });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const result = await response.json();
+    if (!result.success) throw new Error(result.message || "Gagal membaca database");
+    records = Array.isArray(result.data) ? result.data : [];
+    setConnection("Database terhubung", "online");
+    render();
+  } catch (error) {
+    setConnection("Koneksi database gagal: " + error.message, "offline");
+    console.error("Gagal memuat database:", error);
+    $("daftar").innerHTML = '<tr><td colspan="8" class="empty">Tidak dapat memuat database. Periksa URL deployment dan akses Web App Apps Script.</td></tr>';
+  }
+}
+
+function setConnection(message, state) {
+  let el = $("dbStatus");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "dbStatus";
+    el.style.cssText = "margin:0 0 12px;padding:9px 12px;border-radius:9px;font-size:12px;font-weight:700;";
+    const panel = $("daftar").closest(".panel");
+    panel.insertBefore(el, panel.querySelector(".actions"));
+  }
+  el.textContent = message;
+  el.style.background = state === "online" ? "#dcfce7" : state === "offline" ? "#fee2e2" : "#e0f2fe";
+  el.style.color = state === "online" ? "#166534" : state === "offline" ? "#991b1b" : "#075985";
+}
+
+async function postToDatabase(payload) {
+  const response = await fetch(API_URL, {
+    method: "POST",
+    redirect: "follow",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  });
+  if (!response.ok) throw new Error("HTTP " + response.status);
+  const result = await response.json();
+  if (!result.success) throw new Error(result.message || "Permintaan database gagal");
+  return result;
+}
+
+function formatTanggalIndonesia(value){
+ if(!value) return "-";
+ const s = String(value).trim();
+ // Menangani format ISO dari Google Sheets, termasuk timestamp UTC.
+ let m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:T.*)?$/);
+ if(m) return `${m[3]}-${m[2]}-${m[1]}`;
+ m = s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
+ if(m) return `${String(m[1]).padStart(2,"0")}-${String(m[2]).padStart(2,"0")}-${m[3]}`;
+ return s;
+}
+function criticalTriangle(){
+ return '<span class="row-signal" title="Pengajuan Kritis"><svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 2.8 37.1 32.2H2.9Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.5" stroke-linejoin="round"/><path d="M20 12v9" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="26" r="1.7" fill="#fff"/></svg></span>';
+}
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const criticalRecords = records.filter(x => Number(x.level) === 1);
+ const criticalCount = criticalRecords.length;
+ $("total").textContent = records.length;
+ $("kritis").textContent = criticalCount;
+ $("urgent").textContent = records.filter(x => Number(x.level) === 2).length;
+ $("lainnya").textContent = records.filter(x => Number(x.level) >= 3).length;
+
+ const signal = $("criticalSignal");
+ if(criticalCount > 0){
+   signal.classList.add("show");
+   $("criticalCount").textContent = criticalCount + " KRITIS";
+   $("criticalMessage").textContent = criticalCount + " pengajuan Skala 1 / Kritis terdeteksi. Segera periksa riwayat dan tindak lanjuti.";
+ } else {
+   signal.classList.remove("show");
+   $("criticalCount").textContent = "0 KRITIS";
+ }
+
+ $("daftar").innerHTML = records.length ? records.slice().reverse().map(x => {
+   const isCritical = Number(x.level) === 1;
+   return `<tr class="${isCritical ? "row-critical" : ""}">
+    <td>${isCritical ? criticalTriangle() : ""}${esc(formatTanggalIndonesia(x.tanggal))}<br>${esc(x.waktu)}</td>
+    <td>${esc(x.pemohon)}</td><td>${esc(x.mesin)}</td>
+    <td><b>${esc(x.barang)}</b><br><small>${esc(x.kode)}</small></td>
+    <td>${esc(x.jumlah)} ${esc(x.satuan)}</td>
+    <td><span class="tag ${colors[x.level]}">${isCritical ? "▲ " : ""}${esc(names[x.level])}</span></td>
+    <td>${esc(targets[x.level])}</td><td>${esc(x.alasan)}</td>
+   </tr>`;
+ }).join("") : '<tr><td colspan="8" class="empty">Belum ada pengajuan tersimpan.</td></tr>';
+}
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (loading) return;
+  const level = Number(document.querySelector('input[name="prioritas"]:checked').value);
+  const item = {
+    tanggal: $("tanggal").value, waktu: $("waktu").value,
+    pemohon: $("pemohon").value.trim(), bagian: $("bagian").value.trim(),
+    mesin: $("mesin").value.trim(), barang: $("barang").value.trim(),
+    kode: $("kode").value.trim(), jumlah: $("jumlah").value,
+    satuan: $("satuan").value, stok: $("stok").value, level,
+    tanggalButuh: $("tanggalButuh").value, statusMesin: $("statusMesin").value,
+    alasan: $("alasan").value.trim(), catatan: $("catatan").value.trim()
+  };
+
+  loading = true;
+  const submitButton = $("form").querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  submitButton.textContent = "Menyimpan ke database...";
+  try {
+    const result = await postToDatabase({ action: "save", data: item });
+    await loadRecords();
+    $("form").reset();
+    document.querySelector('input[name="prioritas"][value="1"]').checked = true;
+    document.querySelectorAll(".priority").forEach(c => c.classList.toggle("active", c.dataset.level === "1"));
+    $("target").innerHTML = "<b>Target penanganan:</b> " + targets[1];
+    updateClock();
+    window.scrollTo({ top: document.querySelector(".stats").offsetTop - 10, behavior: "smooth" });
+    alert("Pengajuan berhasil disimpan ke database PPM LAI. ID: " + (result.data && result.data.id ? result.data.id : "-"));
+  } catch (error) {
+    console.error("Gagal menyimpan:", error);
+    alert("Pengajuan belum berhasil disimpan ke database. " + error.message + "\n\nPeriksa deployment Apps Script dan izin akses Web App.");
+  } finally {
+    loading = false;
+    submitButton.disabled = false;
+    submitButton.textContent = "＋ Simpan Pengajuan";
+  }
+});
+$('reset').addEventListener('click',()=>setTimeout(()=>{document.querySelectorAll('.priority').forEach(c=>c.classList.toggle('active',c.dataset.level==='1'));$('target').innerHTML='<b>Target penanganan:</b> '+targets[1]},0));
+$("hapus").addEventListener("click", async () => {
+  if (!confirm("PERHATIAN: Hapus seluruh riwayat pengajuan dari DATABASE TERPUSAT PPM LAI? Tindakan ini memengaruhi semua pengguna dan tidak dapat dibatalkan.")) return;
+  try {
+    await postToDatabase({ action: "deleteAll" });
+    await loadRecords();
+    alert("Seluruh riwayat pengajuan berhasil dihapus dari database.");
+  } catch (error) {
+    alert("Gagal menghapus data database: " + error.message);
+  }
+});
+$('csv').addEventListener('click',()=>{if(!records.length){alert('Belum ada data untuk diekspor.');return}const headers=['Tanggal Pengajuan','Waktu','Pemohon','Bagian','Mesin','Sparepart','Kode','Jumlah','Satuan','Stok','Prioritas','Target','Tanggal Dibutuhkan','Kondisi Mesin','Alasan','Catatan'];const keys=['tanggal','waktu','pemohon','bagian','mesin','barang','kode','jumlah','satuan','stok','level','target','tanggalButuh','statusMesin','alasan','catatan'];const rows=records.map(x=>keys.map(k=>k==='target'?targets[x.level]:k==='level'?names[x.level]:x[k]??''));const csv=[headers,...rows].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Riwayat_Pengajuan_Sparepart_PPM_LAI.csv';a.click();URL.revokeObjectURL(a.href)});
+loadRecords();
+// Segarkan riwayat dari database secara berkala agar perubahan teknisi lain terlihat.
+setInterval(loadRecords, 30000);
+</script>
+</body></html>
